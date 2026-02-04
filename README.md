@@ -93,15 +93,61 @@ The system will return a structured JSON response similar to this:
   "summary": "Here are the top Python repositories and the current weather in San Francisco.",
   "data": {
     "repositories": [
-        { "name": "cpython", "stars": 60000, "url": "..." },
-        { "name": "youtube-dl", "stars": 130000, "url": "..." },
-        { "name": "django", "stars": 80000, "url": "..." }
+      { "name": "cpython", "stars": 60000, "url": "..." },
+      { "name": "youtube-dl", "stars": 130000, "url": "..." },
+      { "name": "django", "stars": 80000, "url": "..." }
     ],
     "weather": {
-        "city": "San Francisco",
-        "temperature": 15.2,
-        "condition": "broken clouds"
+      "city": "San Francisco",
+      "temperature": 15.2,
+      "condition": "broken clouds"
     }
+  }
+}
+```
+
+### Working Example
+Real output from the system for a weather query:
+
+```json
+{
+  "summary": "The current weather in Mumbai is 25.99 degrees Celsius with smoke conditions.",
+  "data": {
+    "city": "Mumbai",
+    "temperature": 25.99,
+    "condition": "smoke",
+    "unit": "Celsius"
+  }
+}
+```
+
+#### GitHub Search Example
+Real output from the system for a GitHub repository search:
+
+```json
+{
+  "summary": "Top 3 Python repositories on GitHub",
+  "data": {
+    "repositories": [
+      {
+        "name": "system-design-primer",
+        "description": "Learn how to design large-scale systems. Prep for the system design interview. Includes Anki flashcards.",
+        "stars": 334406,
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "name": "awesome-python",
+        "description": "An opinionated list of awesome Python frameworks, libraries, software and resources.",
+        "stars": 281437,
+        "url": "https://github.com/vinta/awesome-python"
+      },
+      {
+        "name": "project-based-learning",
+        "description": "Curated list of project-based tutorials",
+        "stars": 257604,
+        "url": "https://github.com/practical-tutorials/project-based-learning"
+      }
+    ]
   }
 }
 ```
